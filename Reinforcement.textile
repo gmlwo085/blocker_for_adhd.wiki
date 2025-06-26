@@ -4,20 +4,25 @@
 
 <pre><code>import winreg
 
-def set_regedit_policy(enable: bool):
+def disable_registry_editor():
+    """
+    레지스트리 편집기를 항상 비활성화 하도록 설정합니다.
+    """
     key_path = r"Software\Microsoft\Windows\CurrentVersion\Policies\System"
     try:
         # 레지스트리 키 열기 또는 생성
         key = winreg.CreateKey(winreg.HKEY_CURRENT_USER, key_path)
-        # 값 설정: 1=차단, 0=허용
-        winreg.SetValueEx(key, "DisableRegistryTools", 0, winreg.REG_DWORD, 1 if enable else 0)
+        
+        # "DisableRegistryTools" 값을 DWORD 타입의 1로 설정
+        winreg.SetValueEx(key, "DisableRegistryTools", 0, winreg.REG_DWORD, 1)
+        
         winreg.CloseKey(key)
-        print(f"레지스트리 편집기 {'차단' if enable else '허용'} 설정 완료!")
+        print("레지스트리 편집기 차단 설정 완료!")
+        
     except Exception as e:
-        print("오류:", e)
+        print("오류 발생:", e)
 
-# 사용 예시
-set_regedit_policy(True)   # 레지스트리 편집기 차단
-set_regedit_policy(False)  # 레지스트리 편집기 허용
+# 함수 호출
+disable_registry_editor()
 </code></pre>
 `
